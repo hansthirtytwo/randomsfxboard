@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+// Fonts ship inside the `geist` package, so builds don't need to reach Google Fonts.
+import { GeistMono } from "geist/font/mono"
+import { GeistSans } from "geist/font/sans"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import "./globals.css"
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "SFX Board",
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
       <body>
         <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
       </body>
